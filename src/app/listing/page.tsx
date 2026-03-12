@@ -11,7 +11,7 @@ import { useAuth } from "@/contexts/AuthContext";
 
 function ListingContent() {
   const searchParams = useSearchParams();
-  const listingId = searchParams.get("id");
+  const listingId = searchParams?.get("id") ?? null;
   const { user } = useAuth();
   const [listing, setListing] = useState<Listing | null>(null);
   const [loading, setLoading] = useState(true);

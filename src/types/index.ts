@@ -151,3 +151,126 @@ export interface Favorite {
   listing_id: string;
   created_at: string;
 }
+
+// ── Turnover Management ──────────────────────────────────────
+
+export type PropertyType = "condo" | "house" | "villa";
+export type PoolType = "none" | "community" | "private";
+export type LockType = "smart_lock" | "lockbox" | "key";
+export type TurnoverStatus = "upcoming" | "in_progress" | "completed" | "issue";
+export type TurnoverTaskType = "clean" | "inspect" | "pool" | "restock" | "prep";
+export type TurnoverTaskStatus = "pending" | "in_progress" | "done" | "skipped" | "issue";
+export type TeamRole = "cleaner" | "pool_tech" | "handyman" | "inspector";
+
+export interface RentalProperty {
+  id: string;
+  user_id: string;
+  name: string;
+  address: string | null;
+  city: string;
+  state: string;
+  zip: string;
+  neighborhood: string | null;
+  beds: number;
+  baths: number;
+  nightly_rate: number;
+  property_type: PropertyType;
+  pool_type: PoolType;
+  lock_type: LockType;
+  hoa_rules: string | null;
+  special_notes: string | null;
+  ical_url: string | null;
+  active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface TeamMember {
+  id: string;
+  user_id: string;
+  name: string;
+  phone: string | null;
+  email: string | null;
+  role: TeamRole;
+  notes: string | null;
+  active: boolean;
+  created_at: string;
+}
+
+export interface Turnover {
+  id: string;
+  user_id: string;
+  property_id: string;
+  checkout_date: string;
+  checkin_date: string | null;
+  guest_name_out: string | null;
+  guest_name_in: string | null;
+  status: TurnoverStatus;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+  // Joined
+  property?: RentalProperty;
+}
+
+export interface TurnoverTask {
+  id: string;
+  user_id: string;
+  turnover_id: string;
+  property_id: string;
+  task_type: TurnoverTaskType;
+  title: string;
+  assigned_to: string | null;
+  status: TurnoverTaskStatus;
+  sort_order: number;
+  due_date: string | null;
+  due_time: string | null;
+  completed_at: string | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+  // Joined
+  property?: RentalProperty;
+  team_member?: TeamMember;
+  turnover?: Turnover;
+}
+
+export interface ChecklistTemplate {
+  id: string;
+  user_id: string;
+  property_id: string | null;
+  task_type: TurnoverTaskType;
+  title: string;
+  sort_order: number;
+  created_at: string;
+  // Joined
+  items?: ChecklistTemplateItem[];
+  property?: RentalProperty;
+}
+
+export interface ChecklistTemplateItem {
+  id: string;
+  template_id: string;
+  label: string;
+  sort_order: number;
+  photo_required: boolean;
+}
+
+export interface TaskChecklistItem {
+  id: string;
+  task_id: string;
+  label: string;
+  sort_order: number;
+  photo_required: boolean;
+  checked: boolean;
+  checked_at: string | null;
+}
+
+export interface TaskPhoto {
+  id: string;
+  task_id: string;
+  url: string;
+  caption: string | null;
+  uploaded_at: string;
+  approved: boolean;
+}

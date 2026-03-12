@@ -14,16 +14,16 @@ function SearchContent() {
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const [selectedTypes, setSelectedTypes] = useState<SpaceType[]>(() => {
-    const t = searchParams.get("type");
+    const t = searchParams?.get("type") ?? null;
     return t ? [t as SpaceType] : [];
   });
   const [selectedNeighborhoods, setSelectedNeighborhoods] = useState<string[]>(() => {
-    const n = searchParams.get("neighborhood");
+    const n = searchParams?.get("neighborhood") ?? null;
     return n ? [n] : [];
   });
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 999999]);
   const [sortBy, setSortBy] = useState<ListingFilters["sortBy"]>("newest");
-  const [searchQuery, setSearchQuery] = useState(searchParams.get("q") || "");
+  const [searchQuery, setSearchQuery] = useState(searchParams?.get("q") || "");
 
   const fetchListings = useCallback(async () => {
     setLoading(true);

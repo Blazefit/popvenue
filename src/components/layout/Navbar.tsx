@@ -52,6 +52,9 @@ export default function Navbar() {
                     <Link href="/dashboard/renter/" className="block px-4 py-2 text-sm text-charcoal hover:bg-cream" onClick={() => setMenuOpen(false)}>
                       My Bookings
                     </Link>
+                    <Link href="/dashboard/turnovers/" className="block px-4 py-2 text-sm text-charcoal hover:bg-cream" onClick={() => setMenuOpen(false)}>
+                      Turnovers
+                    </Link>
                     <Link href="/dashboard/messages/" className="block px-4 py-2 text-sm text-charcoal hover:bg-cream" onClick={() => setMenuOpen(false)}>
                       Messages
                     </Link>

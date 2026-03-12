@@ -69,6 +69,7 @@ function DashboardContent() {
 
   const quickActions = [
     { label: "Add New Listing", href: "/list-your-space/", icon: "+" },
+    { label: "Turnovers", href: "/dashboard/turnovers/", icon: "\u{1F504}" },
     { label: "View Messages", href: "/dashboard/messages/", icon: "\u2709" },
     { label: "View Earnings", href: "/dashboard/earnings/", icon: "$" },
   ];
@@ -167,6 +168,7 @@ function DashboardContent() {
               {[
                 { label: "My Listings", href: "/dashboard/listings/" },
                 { label: "Bookings", href: "/dashboard/bookings/" },
+                { label: "Turnovers", href: "/dashboard/turnovers/" },
                 { label: "Messages", href: "/dashboard/messages/" },
                 { label: "Earnings", href: "/dashboard/earnings/" },
               ].map((link) => (

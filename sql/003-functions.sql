@@ -65,11 +65,6 @@ CREATE TRIGGER on_review_inserted
     EXECUTE FUNCTION public.update_listing_review_stats();
 
 -- Also recalculate if a review is deleted
-CREATE TRIGGER on_review_deleted
-    AFTER DELETE ON public.reviews
-    FOR EACH ROW
-    EXECUTE FUNCTION public.update_listing_review_stats_on_delete();
-
 CREATE OR REPLACE FUNCTION public.update_listing_review_stats_on_delete()
 RETURNS TRIGGER AS $$
 DECLARE
@@ -92,6 +87,11 @@ BEGIN
     RETURN OLD;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
+
+CREATE TRIGGER on_review_deleted
+    AFTER DELETE ON public.reviews
+    FOR EACH ROW
+    EXECUTE FUNCTION public.update_listing_review_stats_on_delete();
 
 -- ============================================================
 -- UPDATE LISTING BOOKING COUNT
