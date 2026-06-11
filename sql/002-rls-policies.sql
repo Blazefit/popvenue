@@ -17,10 +17,13 @@ ALTER TABLE public.favorites ENABLE ROW LEVEL SECURITY;
 -- PROFILES POLICIES
 -- ============================================================
 
--- Anyone can view profiles (public marketplace)
-CREATE POLICY "profiles_select_public"
+-- Users can only read their OWN full profile row (which includes email, phone
+-- and stripe_* columns). Marketplace-facing display fields are served via the
+-- sanitized public.public_profiles view defined in 007-security-remediation.sql.
+-- NEVER make this policy USING (true) -- that leaks PII to anon clients.
+CREATE POLICY "profiles_select_own"
     ON public.profiles FOR SELECT
-    USING (true);
+    USING (auth.uid() = id);
 
 -- Users can update their own profile
 CREATE POLICY "profiles_update_own"
@@ -125,26 +128,14 @@ CREATE POLICY "bookings_select_parties"
         OR auth.uid() = host_id
     );
 
--- Authenticated renters can create bookings
-CREATE POLICY "bookings_insert_renter"
-    ON public.bookings FOR INSERT
-    WITH CHECK (
-        auth.uid() = renter_id
-        AND auth.uid() IS NOT NULL
-    );
-
--- Both parties can update bookings they are part of
--- (host approves/declines, renter cancels, etc.)
-CREATE POLICY "bookings_update_parties"
-    ON public.bookings FOR UPDATE
-    USING (
-        auth.uid() = renter_id
-        OR auth.uid() = host_id
-    )
-    WITH CHECK (
-        auth.uid() = renter_id
-        OR auth.uid() = host_id
-    );
+-- NOTE: There are intentionally NO direct INSERT or UPDATE policies on
+-- bookings. Creating a booking and changing its status both flow through the
+-- SECURITY DEFINER RPCs create_booking_request() / set_booking_status()
+-- defined in 007-security-remediation.sql, which recompute all monetary fields
+-- from the canonical listing row and restrict status transitions by role.
+-- A previous version exposed broad bookings_insert_renter / bookings_update_parties
+-- policies that let renters write arbitrary total_price / host_payout / status
+-- values -- do NOT reintroduce them.
 
 -- ============================================================
 -- REVIEWS POLICIES

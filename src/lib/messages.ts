@@ -6,7 +6,7 @@ export async function getMessages(bookingId: string): Promise<Message[]> {
 
   const { data, error } = await supabase
     .from("messages")
-    .select("*, sender:profiles!sender_id(*)")
+    .select("*, sender:public_profiles!sender_id(*)")
     .eq("booking_id", bookingId)
     .order("created_at", { ascending: true });
 
@@ -56,7 +56,7 @@ export async function getThreads(userId: string): Promise<{ booking_id: string; 
   // Get all messages for user, grouped by booking
   const { data, error } = await supabase
     .from("messages")
-    .select("*, sender:profiles!sender_id(*)")
+    .select("*, sender:public_profiles!sender_id(*)")
     .or(`sender_id.eq.${userId},recipient_id.eq.${userId}`)
     .order("created_at", { ascending: false });
 

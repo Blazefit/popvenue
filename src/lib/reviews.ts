@@ -25,7 +25,7 @@ export async function getListingReviews(listingId: string): Promise<Review[]> {
 
   const { data, error } = await supabase
     .from("reviews")
-    .select("*, reviewer:profiles!reviewer_id(*)")
+    .select("*, reviewer:public_profiles!reviewer_id(*)")
     .eq("listing_id", listingId)
     .order("created_at", { ascending: false });
 
