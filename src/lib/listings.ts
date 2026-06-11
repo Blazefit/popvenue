@@ -18,7 +18,7 @@ export async function getListings(filters?: ListingFilters): Promise<Listing[]> 
 
   let query = supabase
     .from("listings")
-    .select("*, host:profiles!host_id(*)")
+    .select("*, host:public_profiles!host_id(*)")
     .eq("status", "active");
 
   if (filters?.spaceTypes?.length) {
@@ -69,7 +69,7 @@ export async function getListing(id: string): Promise<Listing | null> {
 
   const { data, error } = await supabase
     .from("listings")
-    .select("*, host:profiles!host_id(*)")
+    .select("*, host:public_profiles!host_id(*)")
     .eq("id", id)
     .single();
 
@@ -82,7 +82,7 @@ export async function getFeaturedListings(): Promise<Listing[]> {
 
   const { data, error } = await supabase
     .from("listings")
-    .select("*, host:profiles!host_id(*)")
+    .select("*, host:public_profiles!host_id(*)")
     .eq("status", "active")
     .order("booking_count", { ascending: false })
     .limit(6);
